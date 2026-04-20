@@ -5,8 +5,8 @@
                 Jenis Kayu
             </h2>
             @if(Auth::user()->role == 'admin')
-            <a href="{{ route('barang.create') }}" class="bg-blue-600 ...">
-                + Tambah Jenis
+            <a href="{{ route('barang.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl font-black text-xs uppercase tracking-widest shadow-lg transition">
+                + TAMBAH JENIS
             </a>
             @endif
         </div>
@@ -21,13 +21,9 @@
                             <th class="px-6 py-4 text-[10px] uppercase font-black tracking-[0.2em] text-center">No</th>
                             <th class="px-6 py-4 text-[10px] uppercase font-black tracking-[0.2em]">Nama Barang</th>
                             <th class="px-6 py-4 text-[10px] uppercase font-black tracking-[0.2em] text-center">Stok</th>
-                            <thead>
-                                <tr>
-                                    @if(Auth::user()->role == 'admin')
-                                    <th class="px-6 py-3">AKSI</th>
-                                    @endif
-                                </tr>
-                            </thead>
+                            @if(Auth::user()->role == 'admin')
+                            <th class="px-6 py-4 text-[10px] uppercase font-black tracking-[0.2em] text-center">AKSI</th>
+                            @endif
                         </tr>
                     </thead>
 
