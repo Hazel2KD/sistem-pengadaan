@@ -1,120 +1,124 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-                {{ __('Dashboard Utama') }}
+            <h2 class="font-semibold text-xl text-white leading-tight uppercase tracking-widest">
+                {{ __('Dashboard Sistem Pengadaan Barang') }}
             </h2>
-
-            <div class="text-right">
-                <p class="text-sm font-bold text-gray-600 uppercase tracking-widest">
-                    {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}
-                    <span class="mx-2">|</span>
-                    <span style="color:red; font-size:20px;">
-                        TEST JAM
-                    </span>
-                </p>
+            
+            <div class="text-white/70 text-xs font-bold uppercase tracking-widest">
+                <span id="currentDate">{{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</span>
+                <span class="mx-2">|</span>
+                <span id="currentTime" class="text-green-400">00:00:00</span>
             </div>
         </div>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-12 px-8 bg-[#f4f7f6]">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            {{-- Welcome Message --}}
-            <div class="mb-8 p-6 bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg border-l-4 border-emerald-500">
-                <h1 class="text-2xl font-bold text-gray-800 dark:text-white">
-                    Selamat Datang, {{ Auth::user()->name }}!
-                </h1>
-                <p class="text-gray-600 dark:text-gray-400">Berikut adalah ringkasan sistem pengadaan barang hari ini.</p>
-            </div>
 
-            {{-- Stat Cards --}}
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-gradient-to-br from-blue-500 to-blue-600 p-6 rounded-xl shadow-lg transform hover:scale-105 transition duration-300">
-                    <div class="flex justify-between items-center text-white">
-                        <div>
-                            <p class="text-sm font-semibold opacity-80 uppercase tracking-wider">Total Barang</p>
-                            <p class="text-4xl font-bold mt-2">10</p>
-                        </div>
-                        <div class="bg-white bg-opacity-20 p-3 rounded-lg text-white">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-                            </svg>
-                        </div>
-                    </div>
+            {{-- Stat Cards dengan Border Samping --}}
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white border-l-8 border-[#1a3a32] shadow-sm rounded-xl p-6 transition hover:shadow-lg">
+                    <p class="text-xs font-bold text-[#1a3a32] uppercase tracking-[0.2em]">Total Barang</p>
+                    <p class="text-4xl font-black text-gray-900 mt-2">{{ $totalBarang }}</p>
                 </div>
 
-                <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 rounded-xl shadow-lg transform hover:scale-105 transition duration-300">
-                    <div class="flex justify-between items-center text-white">
-                        <div>
-                            <p class="text-sm font-semibold opacity-80 uppercase tracking-wider">Total Pengadaan</p>
-                            <p class="text-4xl font-bold mt-2">5</p>
-                        </div>
-                        <div class="bg-white bg-opacity-20 p-3 rounded-lg">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
-                            </svg>
-                        </div>
-                    </div>
+                <div class="bg-white border-l-8 border-[#2d5a4e] shadow-sm rounded-xl p-6 transition hover:shadow-lg">
+                    <p class="text-xs font-bold text-[#2d5a4e] uppercase tracking-[0.2em]">Total Supplier</p>
+                    <p class="text-4xl font-black text-gray-900 mt-2">{{ $totalSupplier }}</p>
                 </div>
 
-                <div class="bg-gradient-to-br from-amber-500 to-orange-600 p-6 rounded-xl shadow-lg transform hover:scale-105 transition duration-300">
-                    <div class="flex justify-between items-center text-white">
-                        <div>
-                            <p class="text-sm font-semibold opacity-80 uppercase tracking-wider">Total Supplier</p>
-                            <p class="text-4xl font-bold mt-2">3</p>
-                        </div>
-                        <div class="bg-white bg-opacity-20 p-3 rounded-lg">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                            </svg>
-                        </div>
-                    </div>
+                <div class="bg-white border-l-8 border-[#3b7a6a] shadow-sm rounded-xl p-6 transition hover:shadow-lg">
+                    <p class="text-xs font-bold text-[#3b7a6a] uppercase tracking-[0.2em]">Total Pengadaan</p>
+                    <p class="text-4xl font-black text-gray-900 mt-2">{{ $totalPengadaan }}</p>
+                </div>
+
+                <div class="bg-white border-l-8 border-[#4ea28b] shadow-sm rounded-xl p-6 transition hover:shadow-lg">
+                    <p class="text-xs font-bold text-[#4ea28b] uppercase tracking-[0.2em]">Input Hari Ini</p>
+                    <p class="text-4xl font-black text-gray-900 mt-2">{{ $hariIni }}</p>
                 </div>
             </div>
 
-            {{-- Footer Info --}}
-            <div class="mt-8 bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg">
-                <div class="p-6 border-b border-gray-200 dark:border-gray-700 font-bold text-gray-800 dark:text-white">
-                    Aktivitas Terakhir
+            {{-- Tabel Data --}}
+            <div class="bg-white overflow-hidden shadow-sm rounded-2xl border border-gray-100">
+                <div class="p-6 text-gray-900 border-b border-gray-100 flex justify-between items-center bg-white">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-2 h-6 bg-[#1a3a32] rounded-full"></div>
+                        <h3 class="text-lg font-black uppercase tracking-tight text-gray-800"> Pengadaan Kayu Terbaru</h3>
+                    </div>
+                    <a href="{{ route('pengadaan.index') }}" class="text-xs font-bold text-[#1a3a32] hover:text-green-700 uppercase tracking-widest border-b-2 border-[#1a3a32] pb-1 transition">
+                        Lihat Semua →
+                    </a>
                 </div>
-                <div class="p-6 text-gray-600 dark:text-gray-400">
-                    Semua sistem berjalan dengan normal. Tidak ada masalah yang ditemukan.
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-[#1a3a32] text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-[10px] uppercase font-black tracking-[0.2em]">Tanggal</th>
+                                <th class="px-6 py-4 text-[10px] uppercase font-black tracking-[0.2em]">Nama Barang</th>
+                                <th class="px-6 py-4 text-[10px] uppercase font-black tracking-[0.2em]">Supplier & Logistik</th>
+                                <th class="px-6 py-4 text-[10px] uppercase font-black tracking-[0.2em] text-center">Volume</th>
+                                <th class="px-6 py-4 text-[10px] uppercase font-black tracking-[0.2em] text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 bg-white">
+                            @forelse($pengadaanTerbaru as $p)
+                            <tr class="hover:bg-green-50/30 transition duration-150">
+                                <td class="px-6 py-5 text-sm font-bold text-gray-600 uppercase">
+                                    {{ \Carbon\Carbon::parse($p->tanggal_pemesanan)->format('d M Y') }}
+                                </td>
+                                <td class="px-6 py-5 font-black text-gray-800 uppercase tracking-tighter">
+                                    {{ $p->barang->nama_barang ?? 'N/A' }}
+                                </td>
+                                <td class="px-6 py-5">
+                                    <div class="font-black text-[#1a3a32] uppercase text-sm tracking-tight">{{ $p->nama_supplier }}</div>
+                                    <div class="text-[10px] font-bold text-gray-400 mt-1 uppercase">
+                                        {{ $p->jenis_kendaraan ?? '-' }} <span class="mx-1 text-gray-300">|</span> {{ $p->nopol ?? '-' }}
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 text-center">
+                                    <span class="text-sm font-black text-gray-800">{{ $p->jumlah }}</span>
+                                    <span class="text-[10px] font-bold text-gray-400 uppercase align-top ml-0.5">m³</span>
+                                </td>
+                                <td class="px-6 py-5 text-center">
+                                    <span class="px-3 py-1.5 text-[9px] font-black rounded-full uppercase tracking-widest {{ $p->status == 'Pending' ? 'bg-amber-100 text-amber-700 border border-amber-200' : 'bg-green-100 text-green-700 border border-green-200' }}">
+                                        {{ $p->status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="5" class="px-6 py-12 text-center text-gray-400 italic text-sm">
+                                    Belum ada data pengadaan kayu yang tercatat.
+                                </td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </div>
 
-    @push('scripts')
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
+   
+<script>
+    function updateClock() {
+        const now = new Date();
+        
+    
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        const timeString = `${hours}:${minutes}:${seconds}`;
+        
+        
+        document.getElementById('currentTime').textContent = timeString;
+    }
 
-            function startClock() {
-
-                const element = document.getElementById('currentTimeAdmin');
-
-                // kalau belum ada, coba lagi
-                if (!element) {
-                    setTimeout(startClock, 200);
-                    return;
-                }
-
-                function updateClockAdmin() {
-                    const now = new Date();
-
-                    const hours = String(now.getHours()).padStart(2, '0');
-                    const minutes = String(now.getMinutes()).padStart(2, '0');
-                    const seconds = String(now.getSeconds()).padStart(2, '0');
-
-                    element.textContent = `${hours}:${minutes}:${seconds}`;
-                }
-
-                updateClockAdmin();
-                setInterval(updateClockAdmin, 1000);
-            }
-
-            startClock();
-
-        });
-    </script>
-    @endpush
+    // Jalankan fungsi setiap 1 detik (1000 milidetik)
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
 </x-app-layout>

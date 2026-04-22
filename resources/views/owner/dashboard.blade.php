@@ -140,8 +140,8 @@
             updateClock();
 
             // GRAFIK
-            const labelsJS = @json($labels);
-            const dataJS = @json($dataGrafik);
+            const labelsJS = JSON.parse('{!! json_encode($labels, JSON_HEX_APOS) !!}');
+            const dataJS = JSON.parse('{!! json_encode($dataGrafik, JSON_HEX_APOS) !!}');
             const ctx = document.getElementById('ownerChart');
 
             if (ctx) {
